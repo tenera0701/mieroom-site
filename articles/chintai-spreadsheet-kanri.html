@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スプレッドシートで賃貸仲介の店舗を管理する｜共有の決まりと、限界の見分け方</title>
+<meta name="description" content="Googleスプレッドシートで反響や申込を管理している賃貸仲介の店舗に向けて、閲覧と編集の分け方、列の固定と保護、消えたときの戻し方、重くなったときの見直し方、個人情報の扱いを整理しました。別の仕組みに移す目安も分かります。">
+<link rel="canonical" href="https://mieroom.cloud/articles/chintai-spreadsheet-kanri.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="スプレッドシートで賃貸仲介の店舗を管理する｜共有の決まりと、限界の見分け方">
+<meta property="og:description" content="Googleスプレッドシートで反響や申込を管理している賃貸仲介の店舗に向けて、閲覧と編集の分け方、列の固定と保護、消えたときの戻し方、重くなったときの見直し方、個人情報の扱いを整理しました。別の仕組みに移す目安も分かります。">
+<meta property="og:url" content="https://mieroom.cloud/articles/chintai-spreadsheet-kanri.html">
+<meta property="og:site_name" content="ミエルーム">
+<meta property="og:image" content="https://mieroom.cloud/assets/og-mieroom.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/bp-bg.js" defer></script>
+<script src="../assets/fx.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"スプレッドシートで賃貸仲介の店舗を管理する｜共有の決まりと、限界の見分け方","description":"Googleスプレッドシートで反響や申込を管理している賃貸仲介の店舗に向けて、閲覧と編集の分け方、列の固定と保護、消えたときの戻し方、重くなったときの見直し方、個人情報の扱いを整理しました。別の仕組みに移す目安も分かります。","datePublished":"2027-01-03","dateModified":"2027-01-03","inLanguage":"ja","mainEntityOfPage":"https://mieroom.cloud/articles/chintai-spreadsheet-kanri.html","image":"https://mieroom.cloud/assets/og-mieroom.png","articleSection":"DX","author":{"@type":"Organization","name":"株式会社TENERAMENTE ミエルーム編集部","url":"https://mieroom.cloud/about.html"},"publisher":{"@type":"Organization","name":"株式会社TENERAMENTE","logo":{"@type":"ImageObject","url":"https://teneramente.jp/assets/img/favicon-512.png"}},"keywords":"スプレッドシート, 反響管理, 共有の決まり, 個人情報, 賃貸仲介"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ミエルーム","item":"https://mieroom.cloud/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://mieroom.cloud/blog.html"},{"@type":"ListItem","position":3,"name":"スプレッドシートで賃貸仲介の店舗を管理する｜共有の決まりと、限界の見分け方","item":"https://mieroom.cloud/articles/chintai-spreadsheet-kanri.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"エクセルとスプレッドシートは、どちらが賃貸仲介の店舗に向いていますか？","acceptedAnswer":{"@type":"Answer","text":"何人で書き込むかで考えてください。1人で作って印刷する書類や、細かい計算をする表はエクセルが使いやすく、複数のスタッフが同時に書き込む一覧はスプレッドシートが向いています。両方を使う場合は、同じ情報を2か所に書かないよう、どちらに何を書くのかを決めておきます。"}},{"@type":"Question","name":"エクセルで作った表を、スプレッドシートで開いても大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"開くことはできますが、色の付き方、選択肢、印刷の形、一部の数式が変わることがあります。マクロ（自動で動く仕組み）は、そのままでは動きません。本番で使う前に写しを作り、見本の行を入れて、合計や色の動きが元と同じかを確かめてください。"}},{"@type":"Question","name":"スマホから反響を入力しても問題ありませんか？","acceptedAnswer":{"@type":"Answer","text":"入力はできますが、列が多い表では行の取り違えが起きやすくなります。外出先では、状況と次に連絡する日だけを直し、細かい内容は店舗のパソコンで入れると決めておくと安全です。スマホを無くしたときに備えて、画面のロックも必ず設定してください。"}},{"@type":"Question","name":"管理会社やオーナーにも、表を共有してよいですか？","acceptedAnswer":{"@type":"Answer","text":"お客様の情報が入った表を、そのまま社外の人と共有するのは避けてください。見せたい項目だけを抜き出した別の表を作るか、必要な内容を文書にして送ります。隠した列は見つけられることがあるので、隠しただけの表を渡すのも安全ではありません。"}},{"@type":"Question","name":"店舗が複数ある場合は、表を1枚にまとめるべきですか？","acceptedAnswer":{"@type":"Answer","text":"ほかの店舗のお客様の情報まで見せる必要があるかどうかで決めます。見せる必要がなければ、店舗ごとに表を分け、全体の数字だけを集める表を別に作る形が安全です。そのとき、項目の名前と選択肢は全店で同じにしてください。違っていると集計が合いません。"}}]}]}</script>
+<style id="mp-nav-fit">
+/* 狭い画面ではヘッダーのボタンを小さくして、右にはみ出さないようにする */
+@media (max-width: 640px) {
+  .nav-cta { gap: 6px; }
+  .nav-cta .btn { padding: 9px 11px; font-size: 13px; }
+}
+</style>
+<script src="https://app.mieroom.cloud/hp-t/pHyi13lwBdN9UKYof5hp8It5.js" async data-mieroom-hp></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html">
+      <img class="logo" src="../assets/logo-mark-sm.webp" alt="ミエルーム">
+      <span class="name"><b>ミエ</b><i>ルーム</i></span>
+    </a>
+    <nav class="nav-links" aria-label="メニュー">
+      <a href="../features.html">機能一覧</a>
+      <a href="../template/">無料ひな形</a>
+      <a href="../kaigyo.html">開業する方へ</a>
+      <a href="../blog.html" class="on" aria-current="page">ブログ</a>
+      <a href="../index.html#faq">よくある質問</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="https://app.mieroom.cloud/app-login" style="border-color:transparent;opacity:.8">ログイン</a>
+      <a class="btn btn-doc" href="../request.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>資料請求</a>
+      <a class="btn btn-line btn-line-sub" href="https://line-harness.teneramente0701.workers.dev/r/lp" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 5.7 2 10.3c0 4.1 3.6 7.5 8.5 8.1.3.1.8.2.9.5.1.3.1.7 0 1l-.1.8c-.1.4-.4 1.5 1.3.8s8.9-5.2 12.1-9c2.2-2.4-1.2-10.3-12.7-10.3Z"/></svg>LINEで相談</a>
+    </div>
+  </div>
+</header>
+<article>
+<section class="post-hero">
+  <span class="blob" style="width:240px;height:240px;top:-70px;right:-40px;background:radial-gradient(circle,#74d3bd,#bdeede);opacity:.5;animation:sway 9s ease-in-out infinite"></span>
+  <div class="wrap">
+    <div class="post-narrow">
+      <div class="crumb" style="margin-bottom:16px;font-size:12.5px;color:var(--ink-3);font-weight:600;display:flex;gap:6px;flex-wrap:wrap">
+        <a href="../index.html" style="color:inherit">ホーム</a><span style="opacity:.5">/</span>
+        <a href="../blog.html" style="color:inherit">ブログ</a><span style="opacity:.5">/</span>
+        <span>DX</span>
+      </div>
+      <span class="post-cat" style="background:linear-gradient(135deg,#2bbfa3,#0c7b66)">DX</span>
+      <h1>スプレッドシートで賃貸仲介の店舗を管理する｜共有の決まりと、限界の見分け方</h1>
+      <div class="post-meta">
+        <span class="av">ミ</span>
+        <a class="by" href="../about.html">ミエルーム編集部</a>
+        <span class="sep"></span>
+        <span>2027.01.03</span>
+        <span class="sep"></span>
+        <span>9分で読める</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="post-body">
+<p>スプレッドシートで賃貸仲介の店舗を管理するなら、表の項目より先に、<strong>誰がどこまで触ってよいか</strong>を決めてください。全員が同時に開けるのは大きな利点ですが、決まりが無いまま共有すると「行が消えた」「重くて開かない」「辞めた人がまだ見られる」という困りごとに変わります。この記事では、共有の決まりの作り方と、別の仕組みに移す目安を順番に整理します。</p>
+<div class="conclusion"><h4>この記事の結論</h4><p>スプレッドシートの管理は、<strong>編集できる人を絞る、触ってよい場所を限る、お客様の情報を載せる列を減らす</strong>の3つで安定します。それでも、担当者ごとに見える範囲を分けたい、同じ内容を何枚もの表に書き写している、という状態になったら、表の工夫ではなく仕組みを替える時期です。</p></div>
+<nav class="post-toc" aria-label="目次">
+    <div class="post-toc-t">目次</div>
+    <div class="post-toc-list">
+      <a href="#h1"><span class="n">01</span><span>スプレッドシートで店舗を管理すると起きる困りごとと、その原因</span></a>
+      <a href="#h2"><span class="n">02</span><span>閲覧と編集は、人の名前ではなく役割で分ける</span></a>
+      <a href="#h3"><span class="n">03</span><span>列の固定と保護で「消えた」を防ぎ、戻し方も決めておく</span></a>
+      <a href="#h4"><span class="n">04</span><span>重くなったら、終わった案件と数式から見直す</span></a>
+      <a href="#h5"><span class="n">05</span><span>お客様の個人情報は、載せる列を減らすことから考える</span></a>
+      <a href="#h6"><span class="n">06</span><span>共有の決まりのチェックリストと、よくある失敗</span></a>
+      <a href="#h7"><span class="n">07</span><span>自分で進める場合と、ツールに任せる場合の分かれ目</span></a>
+      <a href="#h8"><span class="n">08</span><span>よくある質問</span></a>
+      <a href="#h9"><span class="n">09</span><span>まとめ：決まりを先に作り、書き写しが増えたら仕組みを替える</span></a>
+    </div>
+  </nav>
+<h2 id="h1">スプレッドシートで店舗を管理すると起きる困りごとと、その原因</h2>
+<p>エクセルのファイルを回していた店舗がスプレッドシートに移すと、「誰かが開いていて書き込めない」という悩みはほぼ無くなります。その代わりに、全員が同じ表を触れることから来る、別の困りごとが出てきます。まず、今の困りごとがどれに当たるかを見てください。</p>
+<div class="tw"><table>
+<thead><tr><th>困りごと</th><th>主な原因</th><th>最初に直す所</th></tr></thead>
+<tbody><tr><td>行や数式が消えた</td><td>全員が、どこでも編集できる</td><td>編集できる人と場所を絞る</td></tr>
+<tr><td>並び順が勝手に変わる</td><td>全員の画面に効く並べ替えを使っている</td><td>自分だけの絞り込みに替える</td></tr>
+<tr><td>開くのが遅い、固まる</td><td>終わった案件と数式が溜まり続けている</td><td>終わった行を別の表へ移す</td></tr>
+<tr><td>誰が見られるのか分からない</td><td>急ぎで付けた共有が残っている</td><td>共有の相手を一覧で見直す</td></tr>
+<tr><td>表によって内容が違う</td><td>同じお客様を何枚もの表に書いている</td><td>書き写しの回数を数える</td></tr></tbody>
+</table></div>
+<p>上の4つは、決まりと設定でかなり減らせます。最後の1つだけは性質が違い、表の使い方を工夫しても戻ってきやすい困りごとです。見分け方は後半で説明します。</p>
+<p>なお、どの項目を並べるかは、エクセルでもスプレッドシートでも考え方は同じです。項目の選び方は<a href="./chintai-kokyaku-kanrihyo-koumoku.html">顧客管理表の項目</a>にまとめています。</p>
+<h2 id="h2">閲覧と編集は、人の名前ではなく役割で分ける</h2>
+<p>スプレッドシートの共有では、相手ごとに「見るだけ」「見てコメントを付けられる」「編集できる」を選べます。全員を編集できる人にすると楽ですが、消える事故の入口にもなります。次のように、店舗の役割で決めておくと、人が入れ替わっても迷いません。</p>
+<ul>
+<li><strong>編集できる人</strong>：反響や接客を自分で書き込む営業担当と、表の形を直す店長</li>
+<li><strong>見るだけの人</strong>：数字を確かめるオーナー、状況を知りたいだけの他店のスタッフ</li>
+<li><strong>共有しない人</strong>：管理会社や業者など社外の人。必要な部分だけを別に渡す</li>
+</ul>
+<p>大切なのは、表の形を変えてよい人を1人に決めることです。列を足す、選択肢を増やす、数式を直す作業を誰でもできる状態にすると、気づかないうちに集計が崩れます。足したい項目があるときは、その1人に頼む形にしてください。</p>
+<p>共有のしかたにも注意が要ります。リンクを知っている人なら誰でも開ける設定は、お客様の情報が入った表では使わないでください。リンクが転送されれば、店舗の外の人にも見えてしまいます。共有は、相手のアカウントを1人ずつ指定する方法にします。</p>
+<p>もう1つ、表の持ち主が誰かも見ておきます。個人のアカウントで作った表は、その人が辞めるときに扱いに困ります。店舗や会社で管理しているアカウントを持ち主にしておくと、引き継ぎで慌てません。</p>
+<h2 id="h3">列の固定と保護で「消えた」を防ぎ、戻し方も決めておく</h2>
+<p>消える事故の多くは、悪気のない操作から起きます。見ている行を取り違えて上書きした、不要だと思って列を消した、並べ替えで一部の列だけが動いた、といったものです。次の順に設定すると、起きにくくなります。</p>
+<ol>
+<li><strong>見出しの行と、お客様の名前の列を固定する</strong>。下や右へ動かしても名前が見えるので、行の取り違えが減る</li>
+<li><strong>見出しと数式の場所を保護する</strong>。書き換えられる人を、表の形を直す担当だけにする</li>
+<li><strong>書き方がばらつく列は、選択式にする</strong>。状況、担当者、反響の経路は手で打たせない</li>
+<li><strong>絞り込みは自分だけの表示で行う</strong>。全員の画面に効く並べ替えは使わない</li>
+<li><strong>行を消さない決まりにする</strong>。取りやめになった案件は、状況の列で「終了」にする</li>
+</ol>
+<p>それでも消えたときのために、戻し方を店舗で共有しておきます。まず、気づいた人は入力を止めて、店長に伝えます。直前の操作なら元に戻せますし、時間がたっていても、変更履歴から前の状態を開いて確かめられます。</p>
+<p>このとき、表全体を前の状態へ丸ごと戻すと、そのあとにほかの人が入れた内容まで戻ってしまいます。<strong>前の状態を開いて、消えた行だけを写し直す</strong>ほうが安全です。</p>
+<div class="callout warn"><div class="ct"><span class="ci">!</span>保護は、見せないための設定ではありません</div><p>保護した場所は書き換えにくくなりますが、中身は見えます。列やシートを隠しても同じで、開ける人には見つけられることがあります。見せたくない情報は、隠すのではなく、共有していない別の表に分けてください。</p></div>
+<h2 id="h4">重くなったら、終わった案件と数式から見直す</h2>
+<p>使い始めは軽かった表も、反響が溜まるにつれて開くのが遅くなります。買い替えを考える前に、次の順番で軽くしてみてください。</p>
+<p>まず、終わった案件を別の表に移します。契約が済んだお客様、追客をやめたお客様の行が、毎日使う表に残り続けていることがよくあります。月の初めに、終わった分を保管用の表へ移す日を決めておくと、溜まりません。保管用の表は見るだけにして、編集できる人を絞ります。</p>
+<p>次に、数式を減らします。1行ごとに別の表から情報を引いてくる数式は、行が増えるほど重くなります。集計は入力の表の中に置かず、集計用のシートにまとめてください。使っていない空の行や列、飾りのための色付けの決まりも、見直す対象になります。</p>
+<p>最後に、1枚に役目を持たせすぎていないかを見ます。反響の記録、来店の予定、売上の集計、朝礼で見る一覧を1つのファイルに詰め込むと、どれか1つを直すだけで全体に影響します。<strong>入力する表と、見る表を分ける</strong>だけでも、動きと見やすさの両方が良くなります。</p>
+<h2 id="h5">お客様の個人情報は、載せる列を減らすことから考える</h2>
+<p>賃貸仲介の表には、名前、連絡先、勤め先、家族の構成など、外に出てはいけない情報が集まります。スプレッドシートは、社外のパソコンやスマホからも開けるので、便利さと漏れやすさが隣り合わせです。</p>
+<figure class="fig"><img src="../assets/figures/chintai-spreadsheet-kanri.png" alt="全員で見る表に載せるのは受付日・反響の経路・担当者・状況・次に連絡する日、見る人を絞った表に載せるのは電話番号・メールアドレス・希望条件の細かい事情、表に載せないのは本人確認の書類の画像・収入の資料・審査の細かい情報、という3つの分け方を並べた図" width="1600" height="555" loading="lazy" decoding="async"><figcaption>守り方を考える前に、載せる必要があるかどうかで分けます。</figcaption></figure>
+<p>最初に考えるのは、守り方ではなく、載せる必要があるかどうかです。次のように分けてください。</p>
+<ul>
+<li><strong>全員で見る表に載せる</strong>：受付日、反響の経路、担当者、状況、次に連絡する日</li>
+<li><strong>見る人を絞った表に載せる</strong>：電話番号、メールアドレス、希望条件の細かい事情</li>
+<li><strong>表に載せない</strong>：本人確認の書類の画像、収入の資料、審査のための細かい情報</li>
+</ul>
+<p>表に載せないと決めたものは、置き場所を別に決めます。備考の欄に何でも書ける状態にしておくと、ここへ勤め先や事情が書き込まれていきます。備考には連絡の経過だけを書く、と決めておきましょう。</p>
+<p>見る端末の決まりも必要です。家族と共用のパソコンでは開かない、画面を写真に撮って個人のやり取りで送らない、表をダウンロードして手元に残さない。この3つは、入社した日に伝えておきたい内容です。</p>
+<p>スタッフが辞めるときは、その日のうちに共有を外します。表が何枚もあると外し忘れが出るので、共有している表の一覧を1枚作っておくと確実です。店舗全体の情報の扱いは、<a href="./kojin-joho-toriatsukai.html">個人情報の取り扱い</a>でも説明しています。</p>
+<h2 id="h6">共有の決まりのチェックリストと、よくある失敗</h2>
+<p>今使っている表を開いて、1つずつ確かめてください。</p>
+<ul>
+<li>表の持ち主が、店舗や会社で管理しているアカウントになっている</li>
+<li>編集できる人の中に、辞めた人や社外の人が残っていない</li>
+<li>リンクを知っている人なら誰でも開ける設定になっていない</li>
+<li>列や数式を直してよい人が、1人に決まっている</li>
+<li>見出しの行と、お客様の名前の列を固定している</li>
+<li>見出しと数式の場所を保護している</li>
+<li>状況と担当者は、選択式になっている</li>
+<li>行を消さず、状況で終わりにする決まりがある</li>
+<li>終わった案件を移す日が決まっている</li>
+<li>備考に書いてよい内容が決まっている</li>
+<li>消えたときに、誰へ伝えるかが決まっている</li>
+</ul>
+<p>よくある失敗の1つ目は、エクセルの表をそのまま持ち込むことです。セルをつなげた見出しや、色だけで意味を表す書き方が残っていると、絞り込みも集計もうまくいきません。1行に1人のお客様、1列に1つの内容という形に直してから移してください。</p>
+<p>2つ目は、担当者ごとに自分用の写しを作ることです。手元の写しで追客し、元の表には書き戻さないため、店長が見る数字が古いままになります。自分の分だけ見たい人には、自分だけの絞り込みのしかたを教えます。</p>
+<p>3つ目は、困るたびに列を足すことです。列が増えると横に長くなり、スマホでは入力しづらくなって、書かれない欄が増えていきます。足すときは、使っていない列を1つ減らせないかも一緒に考えてください。</p>
+<h2 id="h7">自分で進める場合と、ツールに任せる場合の分かれ目</h2>
+<p>スプレッドシートのままで十分な店舗もあります。分かれ目は、表の上手さではなく、店舗の仕事の形にあります。</p>
+<p>表のままでよいのは、スタッフが少なく互いの案件が見えていて、見せる範囲を分ける必要がなく、1人のお客様の情報が1枚の表で足りている場合です。この状態なら、ここまでの決まりを整えるだけで困りごとは減ります。</p>
+<p>別の仕組みに移す目安は、次のような状態が続いていることです。</p>
+<ul>
+<li>同じお客様の名前を、反響、来店、申込、売上の表に何度も書いている</li>
+<li>担当者や店舗ごとに、見える範囲を分けたい</li>
+<li>誰がいつ状況を変えたのかを、後から確かめる場面が増えた</li>
+<li>届いた反響を表に写す作業が追いつかず、返信が遅れている</li>
+<li>表を直せる人が1人しかおらず、その人が休むと困る</li>
+</ul>
+<p>このうち1つなら、決まりを直して様子を見ます。いくつも重なっているなら、表をさらに作り込むほど、直せる人が限られていきます。紙やエクセルも残っている店舗は、<a href="./kami-excel-konzai-ikou.html">紙とエクセルが混在する店舗の移行手順</a>の順番で、入口の反響から移すと進めやすくなります。</p>
+<h2 id="h8">よくある質問</h2>
+<details class="faq"><summary>エクセルとスプレッドシートは、どちらが賃貸仲介の店舗に向いていますか？</summary><div class="faq-a">何人で書き込むかで考えてください。1人で作って印刷する書類や、細かい計算をする表はエクセルが使いやすく、複数のスタッフが同時に書き込む一覧はスプレッドシートが向いています。両方を使う場合は、同じ情報を2か所に書かないよう、どちらに何を書くのかを決めておきます。</div></details>
+<details class="faq"><summary>エクセルで作った表を、スプレッドシートで開いても大丈夫ですか？</summary><div class="faq-a">開くことはできますが、色の付き方、選択肢、印刷の形、一部の数式が変わることがあります。マクロ（自動で動く仕組み）は、そのままでは動きません。本番で使う前に写しを作り、見本の行を入れて、合計や色の動きが元と同じかを確かめてください。</div></details>
+<details class="faq"><summary>スマホから反響を入力しても問題ありませんか？</summary><div class="faq-a">入力はできますが、列が多い表では行の取り違えが起きやすくなります。外出先では、状況と次に連絡する日だけを直し、細かい内容は店舗のパソコンで入れると決めておくと安全です。スマホを無くしたときに備えて、画面のロックも必ず設定してください。</div></details>
+<details class="faq"><summary>管理会社やオーナーにも、表を共有してよいですか？</summary><div class="faq-a">お客様の情報が入った表を、そのまま社外の人と共有するのは避けてください。見せたい項目だけを抜き出した別の表を作るか、必要な内容を文書にして送ります。隠した列は見つけられることがあるので、隠しただけの表を渡すのも安全ではありません。</div></details>
+<details class="faq"><summary>店舗が複数ある場合は、表を1枚にまとめるべきですか？</summary><div class="faq-a">ほかの店舗のお客様の情報まで見せる必要があるかどうかで決めます。見せる必要がなければ、店舗ごとに表を分け、全体の数字だけを集める表を別に作る形が安全です。そのとき、項目の名前と選択肢は全店で同じにしてください。違っていると集計が合いません。</div></details>
+<h2 id="h9">まとめ：決まりを先に作り、書き写しが増えたら仕組みを替える</h2>
+<p>スプレッドシートで店舗を管理するときは、編集できる人を役割で絞り、見出しと数式を守り、お客様の情報は載せる列を減らす。この順に整えれば、消える、重い、誰が見られるか分からない、という困りごとは落ち着きます。今日できることは、いちばん使っている表の共有の相手を開き、もう見る必要のない人を外すことです。</p>
+<p>反響、申込、売上などの管理表は、Excelのひな形を<a href="../template/">無料で配っています</a>。動作はExcelで確かめたもので、スプレッドシートでは確かめていません。色や選択肢の動きが変わることがあるため、スプレッドシートで使う場合は、写しを作って見本の行で試してからお使いください。同じお客様を何枚もの表に書くことが増えてきたら、ミエルームなら、フォームやメールで届いた反響を自動で取り込み、接客から申込、入金、売上までをひとつの画面でつないで管理できます。表から表へ書き写す作業が減るので、その時間をお客様への返信や案内の準備に回せるようになります。資料のご請求やデモアカウントの発行は、この下のボタンからお気軽にどうぞ。</p>
+
+  <div class="post-tags"><span class="pt">#スプレッドシート</span><span class="pt">#反響管理</span><span class="pt">#共有の決まり</span><span class="pt">#個人情報</span><span class="pt">#賃貸仲介</span></div>
+</div>
+<div class="inline-cta">
+  <div class="box">
+    <div>
+      <h3>記事のノウハウ、ミエルームで実践できます。</h3>
+      <p>後AD・申込管理から媒体別ROIまで。賃貸仲介の数字を、ひとつの画面に。お申し込みから最短即日でスタートできます。</p>
+    </div>
+    <div class="cta-pair"><a class="btn btn-doc" href="../request.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>資料請求（無料）</a><a class="btn btn-ghost" href="https://app.mieroom.cloud/apply" target="_blank" rel="noopener">無料デモアカウント発行</a><a class="cta-res" href="../reserve.html">オンライン説明を予約する</a></div>
+  </div>
+</div>
+<section class="post-related" aria-labelledby="rel-h">
+  <div class="related-in">
+    <h2 id="rel-h">関連記事</h2>
+    <div class="rel-grid">
+    <a class="rel-card" href="./hanbouki-mae-system-donyu-jiki.html"><span class="rel-cov"><img src="../assets/covers/hanbouki-mae-system-donyu-jiki-card.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><span class="rel-txt"><span class="rel-cat">DX</span><b>繁忙期前に業務システムを入れるか、春に回すか｜賃貸仲介の導入時期の決め方</b></span></a>
+    <a class="rel-card" href="./kojin-joho-toriatsukai.html"><span class="rel-cov"><img src="../assets/covers/kojin-joho-toriatsukai-card.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><span class="rel-txt"><span class="rel-cat">DX</span><b>賃貸仲介店舗の個人情報の扱い方｜漏れやすい場所と、決めておく社内ルール</b></span></a>
+    <a class="rel-card" href="./chintai-kanri-system-shokibo.html"><span class="rel-cov"><img src="../assets/covers/chintai-kanri-system-shokibo-card.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><span class="rel-txt"><span class="rel-cat">DX</span><b>賃貸管理システムは小規模でも必要か｜仲介の店舗が管理を始めるときの考え方</b></span></a>
+    <a class="rel-card" href="./fudosan-gyomu-shien-system-toha.html"><span class="rel-cov"><img src="../assets/covers/fudosan-gyomu-shien-system-toha-card.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><span class="rel-txt"><span class="rel-cat">DX</span><b>不動産業務支援システムとは｜種類の見分け方と、仲介の店舗が最初に入れる1つの決め方</b></span></a>
+    <a class="rel-card" href="./chintai-ichigen-kanri-system.html"><span class="rel-cov"><img src="../assets/covers/chintai-ichigen-kanri-system-card.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><span class="rel-txt"><span class="rel-cat">DX</span><b>賃貸仲介の一元管理システムの選び方｜1つにまとめるか、業務ごとに分けるか</b></span></a>
+    <a class="rel-card" href="./gyomu-system-demo-kakunin.html"><span class="rel-cov"><img src="../assets/covers/gyomu-system-demo-kakunin-card.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><span class="rel-txt"><span class="rel-cat">DX</span><b>業務管理システムのデモで確かめること｜賃貸仲介の店舗が見るべき場面</b></span></a>
+    </div>
+    <a class="rel-more" href="../blog.html">ブログの記事をすべて見る</a>
+  </div>
+</section>
+</article>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="name">ミ<b>エ</b>ルーム</div>
+        <p>賃貸仲介の店舗のための業務管理システム。申込・入金・売上・反響・顧客・広告を、ひとつに。</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>機能</h4>
+          <a href="../features.html">機能一覧</a>
+          <a href="../guide/moushikomi-nyukin.html">申込・入金管理</a>
+          <a href="../guide/uriage-kanri.html">売上管理</a>
+          <a href="../guide/hankyo-bunseki.html">反響分析</a>
+          <a href="../guide/sekkyaku-kanri.html">接客管理</a>
+          <a href="../guide/seiseki-kashika.html">成績の可視化</a>
+          <a href="../guide/sms-tsuikyaku.html">SMS・AI追客</a>
+          <a href="../guide/bukkaku.html">物確・掲載ウォッチ</a>
+          <a href="../guide/keiyaku-shorui.html">契約書類の自動作成</a>
+        </div>
+        <div>
+          <h4>無料ひな形・開業</h4>
+          <a href="../template/">ひな形の一覧</a>
+          <a href="../template/moushikomi-kanrihyo.html">申込管理表</a>
+          <a href="../template/ato-ad-nyukinhyo.html">後ADの入金表</a>
+          <a href="../template/uriage-kanrihyo.html">売上管理表</a>
+          <a href="../template/hankyo-kanrihyo.html">反響管理表</a>
+          <a href="../template/raiten-enquete.html">来店アンケート</a>
+          <a href="../kaigyo.html">開業する方へ</a>
+        </div>
+        <div class="foot-pop">
+          <h4>おすすめの記事</h4>
+          <a href="../articles/tsuikyaku-mail-reibun.html">追客メールの例文</a>
+          <a href="../articles/gyoshakan-site-tsukaiwake.html">業者間サイトの使い分け</a>
+          <a href="../articles/chintai-ichigen-kanri-system.html">一元管理システムの選び方</a>
+          <a href="../articles/moushikomi-kanri-system-erabikata.html">申込管理システムの選び方</a>
+          <a href="../articles/hankyo-kanri-system-erabikata.html">反響管理システムの選び方</a>
+          <a href="../articles/uriage-kanri-soft-erabikata.html">売上管理ソフトの選び方</a>
+          <a href="../articles/tsuikyaku-system-erabikata.html">追客システムの選び方</a>
+          <a href="../articles/go-ad-nyukin-kanrihyo.html">後ADの未入金を防ぐ管理表</a>
+          <a href="../articles/bukken-converter-hikaku.html">物件コンバーター比較15選</a>
+        </div>
+        <div>
+          <h4>ご検討中の方</h4>
+          <a href="../request.html">資料請求・お問い合わせ</a>
+          <a href="../reserve.html">オンライン説明の予約</a>
+          <a href="https://line-harness.teneramente0701.workers.dev/r/lp" target="_blank" rel="noopener">LINEで相談</a>
+          <a href="../index.html#faq">よくある質問</a>
+          <a href="../blog.html">ブログ</a>
+        </div>
+        <div>
+          <h4>会社</h4>
+          <a href="../about.html">会社情報と記事の作り方</a>
+          <a href="https://teneramente.jp/">運営会社 TENERAMENTE</a>
+          <a href="https://teneramente.jp/privacy.html">プライバシーポリシー</a>
+          <a href="https://app.mieroom.cloud/terms" target="_blank" rel="noopener">利用規約</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 ミエルーム. All rights reserved.</div>
+  </div>
+</footer>
+<div class="mobile-cta mobile-cta--late">
+  <a class="btn btn-line" href="https://line-harness.teneramente0701.workers.dev/r/lp" target="_blank" rel="noopener">LINEで相談</a>
+  <a class="btn btn-doc" href="../request.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>資料請求</a>
+</div>
+<script src="../assets/site.js"></script>
+<script src="../assets/milpage.js" async></script>
+<script src="/assets/analytics.js" defer data-analytics></script>
+</body>
+</html>

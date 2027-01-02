@@ -1,0 +1,242 @@
+/* ============================================================
+   ミエルーム トップの3D（hero-flow.js と対。2026-12-24 作り直し）
+   黒い空間に、ミエルームの実画面を映した板が何枚も浮き、その手前に巨大な文字が重なる（社長が選んだXの動画のデザイン）。
+   色は 黒 × 白い文字 × ミントの緑1色（--mint）。この段だけ、文字や線の色の変数を暗い地用に切り替えている。
+   最初の画面のあいだは、ヘッダーとスマホ下の固定ボタンも黒い地になる（html.hd-dark。文章が裏を流れるあいだは黒い帯の hd-solid。付け外しは index.html の小さなスクリプト）。
+   3D が使えないとき・動きを減らす設定のときは .mf--static（3Dの各場面を写した静止画と文章）になる。
+   縦長の判定は hero-flow.js の PORTRAIT_MQ と同じ条件にしてある。
+   ============================================================ */
+
+/* 文章の左の余白: 広い画面では画面幅の12%まで（中央そろえのままだと、広いほど文字が真ん中へ寄ってしまう。2026-12-25 社長「左に寄せて。詰め過ぎず」）。
+   これより詰めると、左に浮いている小さな板に見出しが重なる。上のメニューのロゴも同じ線にそろえる（index.html だけ） */
+:root { --hero-x: max(24px, min(calc((100% - var(--maxw, 1180px)) / 2 + 24px), 12%)); }
+@media (min-width: 1230px) and (min-aspect-ratio: 21/20) { header > .wrap.nav { max-width: none; padding-inline: var(--hero-x); } }
+
+.mf { position: relative; height: 546vh; padding: 0 !important; --mf-head: 77px; --mf-bot: 0px; --mf-fog: #090b0b; --mint: #3ee6a8;
+  --ink: #f3f5f3; --ink-2: #c5cfcb; --ink-3: #8f9b96; --bp-ac: var(--mint);
+  color: var(--ink); margin-top: calc(-1 * var(--mf-head)); }   /* ヘッダー（sticky）の下まで舞台を潜り込ませる。section 共通の上下余白は外す */
+.mf .mf-stage {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate;
+  background: radial-gradient(58% 68% at 70% 40%, #1c2120 0%, #111414 38%, #090b0b 72%, #060707 100%) #060707 !important;
+}
+.mf-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+/* 黒い膜: 大きな文字の下地（板の画面は白いので、文字の後ろだけ暗くする） */
+.mf-veil {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, rgba(6,8,8,.72) 0%, rgba(6,8,8,.6) 45%, rgba(6,8,8,.54) 66%, rgba(6,8,8,.42) 75%, rgba(6,8,8,.08) 88%, rgba(6,8,8,0) 94%);
+}
+/* 上のメニューの文字の下地（奥の板がメニューの後ろを通るため） */
+.mf-stage::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--mf-head) + 50px); z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(6,8,8,.88) 0%, rgba(6,8,8,.7) 50%, rgba(6,8,8,0) 100%); }
+.mf-still { display: none; }   /* 3Dの各場面を写した静止画。.mf--static のときだけ出す */
+
+/* ---------- 文章（場面ごとにJSが濃さと位置を動かす） ---------- */
+.mf-panel {
+  position: absolute; z-index: 4; left: 0; right: 0;
+  top: calc(50% + (var(--mf-head) - var(--mf-bot)) / 2);
+  padding-inline: var(--hero-x);
+  transform: translateY(calc(-50% + var(--hy, 0px)));
+  opacity: 0; pointer-events: none;
+}
+.mf-panel.is-on { pointer-events: auto; }
+.mf-panel--intro { opacity: 1; }
+.mf-copy { max-width: min(440px, 31vw); }
+.mf-panel--intro .mf-copy { max-width: none; }
+
+/* 最初の画面: 小さな1行 → 見出し2行 → 中くらいの1行 → ボタン → 数字の列
+   見出しは「1行目は細く小さめ・2行目は太く巨大」で、2行の左右の端がそろう組み（--f は2行目の大きさ。1行目は --f の .516 倍で、ちょうど同じ幅になる。
+   字間か文言を変えたら、この倍率も測り直す）。上限の 118px は、右の板に文字がかからない大きさ */
+.mf h1 { margin: 0; font-weight: 500; color: var(--ink) !important; -webkit-text-fill-color: currentColor !important; }
+.mf h1 span { color: inherit !important; -webkit-text-fill-color: currentColor !important; }
+.mf { --f: min(6.9vw, 15vh, 118px); }
+.mf-eye { display: flex; align-items: center; gap: 12px; font: 700 14px/1.5 "Zen Kaku Gothic New", sans-serif; letter-spacing: .1em; color: var(--ink) !important; }
+.mf-eye::before { content: ""; flex: none; width: 7px; height: 7px; background: var(--mint); }
+.mf-big {
+  display: block; font-family: "Zen Kaku Gothic New", sans-serif; font-feature-settings: "palt" 1; white-space: nowrap; text-shadow: 0 2px 30px rgba(0,0,0,.55), 0 0 3px rgba(0,0,0,.35);
+}
+.mf-big .l1 { display: block; margin-top: 24px; font-weight: 500; font-size: calc(var(--f) * .516); line-height: 1.3; letter-spacing: .01em; }
+.mf-big .l2 { display: block; margin: .02em 0 0 -.045em; font-weight: 700; font-size: var(--f); line-height: 1.15; letter-spacing: -.03em; }
+.mf .ph { display: inline-block; }
+.mf-sub {
+  margin-top: 22px; font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 700; font-size: max(17px, calc(var(--f) * .255)); line-height: 1.5; letter-spacing: .03em; font-feature-settings: "palt" 1; white-space: nowrap;
+  color: var(--ink); text-shadow: 0 1px 16px rgba(0,0,0,.6);
+}
+.mf-sub em { font-style: normal; color: var(--mint); }
+.mf .cta-row { display: flex; align-items: center; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+.mf .cta-row .btn-line-sub { background: rgba(8,11,11,.55); color: #fff; border: 1.5px solid rgba(255,255,255,.34); }
+.mf .cta-row .btn-line-sub .ico { color: #06c755; }
+.mf .cta-row .btn-line-sub:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.7); }
+.mf .cta-row .btn-line-sub .sub { color: var(--ink-3); }
+.mf .cta-row .btn-ghost { background: none; border: 0; border-radius: 0 !important; box-shadow: none; color: var(--ink); padding-inline: 14px; }
+.mf .cta-row .btn-ghost .hero-badge { padding-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,.4); transition: border-color .3s; }
+.mf .cta-row .btn-ghost:hover { background: none !important; color: var(--ink) !important; }
+.mf .cta-row .btn-ghost:hover .hero-badge { border-color: var(--mint); }
+.mf .cta-row .btn-ghost .sub { color: var(--ink-3); }
+
+/* 数字の列（数字が上・説明が下。線は引かず、すき間で分ける） */
+.mf-stats { display: flex; gap: 44px; margin: 46px 0 0; }
+.mf-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
+.mf-stats dt { font-size: 12px; line-height: 1.5; font-weight: 500; letter-spacing: .04em; color: var(--ink-3); white-space: nowrap; }
+.mf-stats dd { margin: 0; font: 500 13px/1 "Zen Kaku Gothic New", sans-serif; color: var(--ink-2); white-space: nowrap; }
+.mf-stats b { font: italic 300 38px/1.1 "Inter Tight", "Zen Kaku Gothic New", sans-serif; letter-spacing: -.02em; color: var(--ink); margin-right: 4px; }
+.mf-stats .ja b { font: 400 28px/1.49 "Zen Kaku Gothic New", sans-serif; letter-spacing: 0; }
+.mf .micro { display: flex; gap: 22px; margin-top: 20px; flex-wrap: wrap; color: var(--ink-3); font-size: 12.5px; font-weight: 500; }
+
+/* 場面1〜5: 大きな番号 → 名前 → 見出し → 説明 */
+.mf-no { display: flex; align-items: flex-end; gap: 16px; font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 700; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.mf-no i { font: italic 200 clamp(60px, 6.2vw, 104px)/.86 "Inter Tight", sans-serif; letter-spacing: -.05em; padding-right: .06em; }
+.mf-no small { display: block; font-size: 11.5px; font-weight: 500; letter-spacing: .1em; color: var(--ink-3); }
+.mf-h { margin-top: 26px; font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 700; font-size: clamp(24px, 2.45vw, 38px); line-height: 1.42; }
+.mf-h, .mf-h span { color: var(--ink) !important; -webkit-text-fill-color: currentColor !important; }   /* index.html 末尾の編集ツールの残骸（最初の span を蛍光色にする指定）を打ち消す */
+.mf-h .u-peach { color: var(--mint) !important; }
+.mf-p { margin-top: 16px; font-size: 15px; line-height: 2; color: var(--ink-2); font-weight: 500; max-width: 30em; text-wrap: pretty; }
+.mf-flow { display: contents; }
+
+/* ---------- 3D の中の札（画面の名前・スマホの上・駅の名前。位置は hero-flow.js が毎フレーム決める） ---------- */
+.mf-tag {
+  position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; opacity: 0; transform: translate3d(-9999px, 0, 0);
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 700; font-size: 12.5px; letter-spacing: .04em; white-space: nowrap;
+  color: #fff; background: rgba(9,12,12,.86); border: 1px solid rgba(255,255,255,.22); padding: 5px 12px; border-radius: 6px;
+}
+.mf-tag::before { content: ""; width: 6px; height: 6px; background: var(--mint); }
+
+/* ---------- 下の目次（場面1から出る） ---------- */
+.mf-nav {
+  position: absolute; z-index: 4; left: 50%; bottom: calc(24px + var(--mf-bot)); transform: translateX(-50%); opacity: 0;
+  display: flex; gap: 30px; white-space: nowrap;
+}
+.mf-nav span {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer; padding: 12px 0 11px; border-bottom: 1px solid transparent;
+  font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 700; font-size: 12.5px; color: var(--ink-3); transition: color .3s, border-color .3s;
+}
+.mf-nav span i { font: italic 300 14px/1 "Inter Tight", sans-serif; }
+.mf-nav span:hover { color: var(--ink); }
+.mf-nav span.on { color: var(--ink); border-color: var(--mint); }
+.mf-nav span.on i { color: var(--mint); }
+
+/* ---------- マスコット（カーソルの方を向く・場面ごとにひとこと） ---------- */
+.mf-buddy { position: absolute; z-index: 4; right: max(24px, calc((100vw - 1480px) / 2 + 24px)); bottom: calc(20px + var(--mf-bot)); width: 84px; pointer-events: none; }
+.mf-mascot {
+  width: 100%;
+  transform: perspective(420px) translate(var(--mx, 0px), var(--bob, 0px)) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg));
+  filter: drop-shadow(0 12px 16px rgba(0,0,0,.6));
+}
+.mf-mascot img { display: block; width: 100%; height: auto; }
+.mf-say {
+  position: absolute; right: 92%; top: 2px; white-space: nowrap;
+  font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 700; font-size: 12.5px; color: #12302b;
+  background: #fff; padding: 6px 12px; border-radius: 12px 12px 3px 12px; box-shadow: 0 10px 24px -8px rgba(0,0,0,.7);
+}
+.mf-say.pop { animation: mfPop .5s var(--ease-bounce); }
+@keyframes mfPop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ---------- 最初の画面のあいだのヘッダーと、スマホ下の固定ボタン ---------- */
+header { transition: background-color .35s; }
+html.hd-dark header, html.hd-dark header::before { background: transparent !important; border-bottom-color: transparent !important; box-shadow: none !important; }
+html.hd-dark.hd-solid header::before, html.hd-dark.hd-solid:not(.fx-on) header { background: #0a0c0c !important; border-bottom-color: rgba(255,255,255,.12) !important; }
+html.hd-dark .nav-links a { color: rgba(255,255,255,.86); }
+html.hd-dark .nav-links a:hover { color: #fff; }
+html.hd-dark .brand .name b { color: #5fdcc0; }
+html.hd-dark .brand .name i { color: #ff9f86; }
+html.hd-dark .nav-cta .btn-ghost, html.hd-dark .nav-cta .btn-line-sub { background: transparent; color: #fff; border-color: rgba(255,255,255,.34); box-shadow: none; }
+html.hd-dark .nav-cta .btn-ghost:hover, html.hd-dark .nav-cta .btn-line-sub:hover { background: rgba(255,255,255,.12) !important; color: #fff !important; border-color: rgba(255,255,255,.7) !important; }
+html.hd-dark .nav-cta .btn-line-sub .ico { color: #06c755; }
+html.hd-dark .fxm-btn i { background: #fff; }
+html.cta-dark .mobile-cta { background: #0a0c0c; border-top-color: rgba(255,255,255,.12); }
+
+/* ---------- 横長の画面の調整 ---------- */
+@media (max-width: 920px) {
+  .mf { --mf-head: 61px; --mf-bot: 74px; }
+  .mf-panel .cta-row { display: none; }   /* 画面下に固定のボタンがあるので重ねない */
+}
+@media (max-width: 1180px) { .mf-nav { gap: 20px; } .mf-stats { gap: 32px; } }
+@media (max-height: 800px) { .mf .micro { display: none; } .mf-stats { margin-top: 32px; } }
+@media (max-height: 700px) { .mf-sub { margin-top: 18px; } .mf .cta-row { margin-top: 20px; } .mf-stats { margin-top: 22px; } .mf-stats b { font-size: 26px; } .mf-stats .ja b { font-size: 19px; } }
+@media (max-height: 600px) {
+  .mf-big .l1 { margin-top: 8px; }
+  .mf-sub { margin-top: 10px; font-size: clamp(14px, 3.9vh, 20px); }
+  .mf .cta-row { margin-top: 14px; }
+  .mf .cta-row .btn-lg { padding: 10px 16px; font-size: 13.5px; }
+  .mf-stats { margin-top: 14px; }
+  .mf-no { font-size: 13px; } .mf-no i { font-size: 44px; }
+  .mf-h { margin-top: 12px; font-size: clamp(18px, 6vh, 30px); }
+  .mf-p { margin-top: 8px; font-size: 12.5px; line-height: 1.75; }
+  .mf-nav, .mf-say { display: none; }
+  .mf-buddy { width: 56px; bottom: calc(10px + var(--mf-bot)); }
+}
+@media (max-height: 450px) { .mf-tag, .mf-buddy, .mf-stats, .mf-eye { display: none; } .mf-h { margin-top: 8px; } }   /* スマホ横向き */
+@media (max-height: 340px) { .mf-p { display: none; } }
+
+/* ---------- 縦長・スマホ: 3D を上、文章を下に（hero-flow.js の PORTRAIT_MQ と同じ条件） ---------- */
+@media (max-aspect-ratio: 21/20), (max-width: 760px) and (max-aspect-ratio: 13/10) {
+  .mf { height: 484vh; }
+  .mf .mf-stage { background: radial-gradient(90% 46% at 58% 30%, #1d2221 0%, #111414 42%, #090b0b 78%, #060707 100%) #060707 !important; }
+  /* 黒い膜は文章の上端から下だけ（--veil-h は hero-flow.js が今の場面の文章に合わせて入れる） */
+  .mf-veil { background: linear-gradient(0deg, rgba(6,8,8,.94) 0, rgba(6,8,8,.82) calc(var(--veil-h, 58%) - 60px), rgba(6,8,8,.62) var(--veil-h, 58%), rgba(6,8,8,0) calc(var(--veil-h, 58%) + 90px)); }
+  .mf-panel { top: auto; bottom: calc(20px + var(--mf-bot)); transform: translateY(var(--hy, 0px)); max-width: var(--maxw, 1180px); margin-inline: auto; padding-inline: 20px; }
+  .mf-copy { max-width: 600px; }
+  .mf { --f: min(calc((100vw - 40px) / 5.86), 13vh, 118px); }   /* 見出しの2行が、画面の幅いっぱいにちょうど収まる大きさ */
+  .mf-eye { font-size: 12px; letter-spacing: .08em; gap: 9px; }
+  .mf-eye::before { width: 6px; height: 6px; }
+  .mf-big .l1 { margin-top: 12px; }
+  .mf-sub { margin-top: 12px; font-size: calc(var(--f) * .352); line-height: 1.5; letter-spacing: .02em; }
+  .mf-stats { margin-top: 22px; gap: 8px; justify-content: space-between; }
+  .mf-stats > div { gap: 3px; }
+  .mf-stats dt { font-size: 10.5px; }
+  .mf-stats dd { font-size: 11px; }
+  .mf-stats b { font-size: 27px; margin-right: 2px; }
+  .mf-stats .ja b { font-size: 20px; }
+  .mf .micro, .mf-nav { display: none; }
+  .mf-no { font-size: 14px; gap: 12px; } .mf-no i { font-size: 58px; } .mf-no small { font-size: 11px; }
+  .mf-h { margin-top: 16px; font-size: clamp(23px, 6.6vw, 34px); }
+  .mf-p { margin-top: 10px; font-size: 14px; line-height: 1.85; }
+  .mf-tag { font-size: 11px; padding: 4px 9px; }
+  .mf-buddy { width: 58px; right: 14px; bottom: auto; top: calc(var(--mf-head) + 6px); }
+  .mf-say { font-size: 11.5px; padding: 5px 10px; top: 4px; }
+}
+@media (max-width: 340px) { .mf-say { display: none; } .mf-tag:not([data-at^="1:"]) { display: none; } }   /* ごく小さい画面: 札が実画面を覆うので出さない（駅の名前は詰まると自動で消える） */
+/* 背の低いスマホ（iPhone SE・8 など）: 数字の列を省いて、3D の場所を空ける */
+@media (max-aspect-ratio: 21/20) and (max-height: 700px), (max-width: 760px) and (max-aspect-ratio: 13/10) and (max-height: 700px) { .mf-stats { display: none; } .mf-buddy { width: 46px; } }
+
+/* ---------- 3D が使えないとき: 3D の各場面を写した静止画と文章を並べる（最初の画面の見た目は3Dのときと同じ） ---------- */
+:is(.mf.mf--static, html:not(.js) .mf) { height: auto; }
+:is(.mf.mf--static, html:not(.js) .mf) .mf-stage { position: relative; height: auto; padding-bottom: 72px; background: #090b0b !important; }
+:is(.mf.mf--static, html:not(.js) .mf) :is(.mf-canvas, .mf-veil, .mf-tag, .mf-nav, .mf-buddy) { display: none; }
+:is(.mf.mf--static, html:not(.js) .mf) .mf-panel {
+  position: relative; top: auto; bottom: auto; transform: none; opacity: 1 !important; pointer-events: auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 40px; align-items: center; padding-block: 44px;
+}
+:is(.mf.mf--static, html:not(.js) .mf) .mf-copy { min-height: 0 !important; max-width: none !important; }
+:is(.mf.mf--static, html:not(.js) .mf) .mf-still { display: block; }
+:is(.mf.mf--static, html:not(.js) .mf) .mf-still img { display: block; width: 100%; height: auto; }
+/* 最初の画面は、静止画を画面いっぱいの背景にする */
+:is(.mf.mf--static, html:not(.js) .mf) .mf-panel--intro { display: flex; align-items: center; max-width: none; min-height: 100vh; min-height: 100svh; padding: calc(var(--mf-head) + 24px) var(--hero-x) calc(var(--mf-bot) + 24px); }
+:is(.mf.mf--static, html:not(.js) .mf) .mf-panel--intro .mf-copy { position: relative; z-index: 1; }
+:is(.mf.mf--static, html:not(.js) .mf) .mf-panel--intro .mf-still { position: absolute; inset: 0; }
+:is(.mf.mf--static, html:not(.js) .mf) .mf-panel--intro .mf-still::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #090b0b 0, rgba(9,11,11,0) 150px), linear-gradient(180deg, rgba(6,8,8,.85) 0, rgba(6,8,8,0) 130px), linear-gradient(90deg, rgba(6,8,8,.72) 0%, rgba(6,8,8,.6) 45%, rgba(6,8,8,.54) 66%, rgba(6,8,8,.42) 75%, rgba(6,8,8,.08) 88%, rgba(6,8,8,0) 94%); }
+:is(.mf.mf--static, html:not(.js) .mf) .mf-panel--intro .mf-still img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 921px) {
+  /* 文章と画面を1段ごとに左右入れ替える */
+  :is(.mf.mf--static, html:not(.js) .mf) .mf-panel:is([data-mf-step="1"], [data-mf-step="3"], [data-mf-step="5"]) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  :is(.mf.mf--static, html:not(.js) .mf) .mf-panel:is([data-mf-step="1"], [data-mf-step="3"], [data-mf-step="5"]) .mf-still { order: -1; }
+}
+@media (max-width: 920px) {
+  :is(.mf.mf--static, html:not(.js) .mf) .mf-stage { padding-bottom: 40px; }
+  :is(.mf.mf--static, html:not(.js) .mf) .mf-panel:not(.mf-panel--intro) { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-block: 26px; }
+  :is(.mf.mf--static, html:not(.js) .mf) .mf-panel:not(.mf-panel--intro) .mf-still { order: -1; max-width: 640px; }
+}
+@media (max-aspect-ratio: 21/20), (max-width: 760px) {   /* 縦長: 文章は下、静止画は縦長の物（index.html の source と同じ条件） */
+  :is(.mf.mf--static, html:not(.js) .mf) .mf-panel--intro { align-items: flex-end; }
+  :is(.mf.mf--static, html:not(.js) .mf) .mf-panel--intro .mf-still::after { background: linear-gradient(180deg, rgba(6,8,8,.85) 0, rgba(6,8,8,0) 110px), linear-gradient(0deg, #090b0b 0, rgba(6,8,8,.84) 44%, rgba(6,8,8,.6) 52%, rgba(6,8,8,0) 66%); }
+}
+
+/* ---------- ボタンを横一列に（2026-11-05 社長の指示）。資料請求・LINE・デモ発行を1行に収める ---------- */
+@media (min-width: 921px) {
+  .mf .cta-row { flex-wrap: nowrap; }
+  .mf .cta-row .btn-lg { padding: 13px 20px; font-size: 15px; border-radius: 14px; white-space: nowrap; flex: none; }
+  .mf .cta-row .btn-lg .ico { width: 18px; height: 18px; }
+  .mf .cta-row .hero-badge .sub { font-size: 10.5px; }
+  .mf-panel[data-mf-step="5"] .cta-row .btn-ghost { padding-left: 0; }
+  .mf-panel[data-mf-step="5"] .cta-row { flex-wrap: wrap; }   /* 文章の幅が狭い最後の場面だけは折り返す */
+}
+@media (min-width: 921px) and (max-width: 1280px) { .mf .cta-row .btn-lg { padding: 12px 15px; font-size: 14px; } .mf .cta-row .hero-badge .sub { display: none; } }
